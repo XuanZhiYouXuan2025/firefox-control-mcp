@@ -8,6 +8,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: firefox-bidi-mcp
+            min_tools: 150
+          - package: firefox-marionette-mcp
+            min_tools: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -15,32 +23,36 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: |
+            firefox-bidi-mcp/package-lock.json
+            firefox-marionette-mcp/package-lock.json
 
-      - run: npm ci
+      - name: Install dependencies
+        working-directory: ${{ matrix.package }}
+        run: npm ci
 
-      - run: npm run build
+      - name: Build
+        working-directory: ${{ matrix.package }}
+        run: npm run build
+
+      - name: Check generated docs
+        working-directory: ${{ matrix.package }}
+        run: npm run check-docs
+
+      - name: Check skill files
+        working-directory: ${{ matrix.package }}
+        run: npm run check-skill
 
       - name: Verify tool count did not collapse
+        working-directory: ${{ matrix.package }}
         run: |
           COUNT=$(grep -rhoF "defineTool(" src/tools | wc -l | tr -d ' ')
           echo "defineTool calls: $COUNT"
-          if [ "$COUNT" -lt 100 ]; then
+          if [ "$COUNT" -lt "${{ matrix.min_tools }}" ]; then
             echo "::error::tool count dropped to $COUNT"
             exit 1
           fi
 
-      - name: Verify generated docs are current
-        run: npm run check-docs
-
-      - name: Verify skill files
-        run: npm run check-skill
-
-      - name: Verify key tools exist
-        run: |
-          for t in browser_pick_color_at browser_drag_html5 browser_navigate browser_screenshot; do
-            if ! grep -rqF "$t" src/tools; then
-              echo "::error::missing tool $t"
-              exit 1
-            fi
-          done
-          echo "all key tools present"
+      - name: Smoke test (protocol)
+        working-directory: ${{ matrix.package }}
+        run: npm run smoke

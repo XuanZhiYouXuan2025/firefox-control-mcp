@@ -1,0 +1,25 @@
+{
+  "name": "firefox-marionette-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server that controls Firefox through the official Marionette (WebDriver) remote protocol.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "gen-docs": "node scripts/gen-tools-doc.mjs",
+    "check-docs": "node scripts/gen-tools-doc.mjs --check",
+    "check-skill": "node scripts/check-skill.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "smoke:browser": "node scripts/smoke-test.mjs --browser"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3"
+  }
+}

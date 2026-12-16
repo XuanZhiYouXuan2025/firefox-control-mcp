@@ -1,42 +1,15 @@
 {
-  "name": "firefox-bidi-mcp",
+  "name": "firefox-control-mcp",
   "version": "0.1.0",
-  "description": "Firefox browser automation MCP server over WebDriver BiDi — drive a real Firefox from any MCP client",
-  "type": "module",
-  "main": "dist/index.js",
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "gen-docs": "node scripts/gen-tools-doc.mjs",
-    "check-docs": "node scripts/gen-tools-doc.mjs --check",
-    "check-skill": "node scripts/check-skill.mjs",
-    "smoke": "node scripts/smoke-test.mjs",
-    "smoke:browser": "node scripts/smoke-test.mjs --browser",
-    "start": "node dist/index.js"
-  },
-  "keywords": [
-    "mcp",
-    "model-context-protocol",
-    "firefox",
-    "browser-automation",
-    "webdriver-bidi",
-    "ai-agent"
-  ],
+  "private": true,
+  "description": "Firefox control MCP servers: WebDriver BiDi (firefox-bidi-mcp) and Marionette (firefox-marionette-mcp).",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/XuanZhiYouXuan2025/firefox-bidi-mcp.git"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "@modelcontextprotocol/server": "^2.3.1",
-    "ws": "^8.22.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/node": "^22.20.5",
-    "@types/ws": "^8.18.2",
-    "typescript": "^5.9.3"
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm --prefix firefox-bidi-mcp run build && npm --prefix firefox-marionette-mcp run build",
+    "smoke": "npm --prefix firefox-bidi-mcp run smoke && npm --prefix firefox-marionette-mcp run smoke",
+    "gen-docs": "npm --prefix firefox-bidi-mcp run gen-docs && npm --prefix firefox-marionette-mcp run gen-docs",
+    "check-docs": "npm --prefix firefox-bidi-mcp run check-docs && npm --prefix firefox-marionette-mcp run check-docs",
+    "check-skill": "npm --prefix firefox-bidi-mcp run check-skill && npm --prefix firefox-marionette-mcp run check-skill"
   }
 }
