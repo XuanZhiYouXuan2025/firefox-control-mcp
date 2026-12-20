@@ -75,4 +75,6 @@ node firefox-bidi-mcp/scripts/launch-firefox.mjs --stop --port 9222
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。
+本项目原创部分采用 **MIT Non-Commercial License（MIT-NC）**，全文见 [LICENSE](LICENSE)：仅限非商业使用，并禁止任何个人或实体向 Anthropic PBC 及其关联方、子公司或代理人再许可、转授权、转让或以其他方式提供本软件及其任何部分、修改版或衍生作品用于任何用途。
+
+子包 `firefox-bidi-mcp` 与 `firefox-marionette-mcp` 复用本仓库根 [LICENSE](LICENSE)。第三方依赖与组件保持各自原许可（见各 `package-lock.json`）。此前已发布的 `v0.1.0` 与 `v0.2.0` 版本仍按其原有 MIT License 授权，本变更不追溯既往版本。

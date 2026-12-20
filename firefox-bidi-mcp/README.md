@@ -74,4 +74,4 @@ src/bidi/           BiDi 协议客户端（Marionette 客户端在 firefox-mario
 
 ## 许可
 
-MIT（见仓库根 [LICENSE](../LICENSE)）。
+MIT Non-Commercial License（MIT-NC），见仓库根 [LICENSE](../LICENSE)：仅限非商业使用，并禁止任何个人或实体向 Anthropic PBC 及其关联方、子公司或代理人再许可、转授权、转让或以其他方式提供本软件及其任何部分、修改版或衍生作品用于任何用途。此前已发布的 `v0.1.0` 与 `v0.2.0` 版本仍按其原有 MIT License 授权。

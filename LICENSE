@@ -1,4 +1,4 @@
-MIT License
+MIT Non-Commercial License (MIT-NC)
 
 Copyright (c) 2026 XuanZhiYouXuan2025
 
@@ -9,8 +9,17 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+2. The Software may not be used for commercial purposes. For purposes of this
+   License, "commercial purposes" means any use primarily intended for or
+   directed toward commercial advantage or monetary compensation.
+
+3. No person or entity may sublicense, relicense, assign, transfer, or
+   otherwise make available the Software, or any part, modification, or
+   derivative thereof, to Anthropic PBC or any of its affiliates,
+   subsidiaries, or agents, for any use.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

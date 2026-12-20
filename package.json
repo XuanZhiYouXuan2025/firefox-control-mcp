@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Firefox control MCP servers: WebDriver BiDi (firefox-bidi-mcp) and Marionette (firefox-marionette-mcp).",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "npm --prefix firefox-bidi-mcp run build && npm --prefix firefox-marionette-mcp run build",
